@@ -1,5 +1,4 @@
 import { AuthorGrid } from '@/components/features/AuthorGrid'
-import { CustomAuthorInput } from '@/components/features/CustomAuthorInput'
 import { RecentSyntheses } from '@/components/features/RecentSyntheses'
 import CachedAnalyses from '@/components/features/CachedAnalyses'
 import TweetAnalyzer from '@/components/features/TweetAnalyzer'
@@ -20,11 +19,6 @@ export default function Home() {
       {/* Live Tweet Analyzer */}
       <div>
         <TweetAnalyzer />
-      </div>
-
-      {/* Custom Author Input */}
-      <div className="max-w-md mx-auto">
-        <CustomAuthorInput />
       </div>
 
       {/* Authors Library */}

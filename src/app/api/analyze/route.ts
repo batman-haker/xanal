@@ -888,7 +888,7 @@ function saveCachedAnalysis(cacheKey: string, analysis: any): void {
 
 export async function POST(request: Request) {
   try {
-    const { tweets, author, model = 'gpt-4o-mini' }: AnalysisRequest & { model?: keyof typeof MODELS } = await request.json()
+    const { tweets, author, model = 'gpt-4o-mini', category }: AnalysisRequest & { model?: keyof typeof MODELS; category?: string } = await request.json()
 
     if (!tweets || tweets.length === 0) {
       return NextResponse.json({ error: 'No tweets provided' }, { status: 400 })
@@ -916,8 +916,8 @@ export async function POST(request: Request) {
 
     console.log(`[CACHE] No cached analysis found, generating new analysis for ${author}`)
 
-    // Determine author's category and create appropriate prompt
-    const authorCategory = getAuthorCategory(author)
+    // Determine author's category - use provided category or auto-detect
+    const authorCategory = category || getAuthorCategory(author)
 
     // Prepare tweet data for analysis
     const tweetTexts = tweets.map((tweet, index) => `${index + 1}. ${tweet.text}`).join('\n\n')
