@@ -111,15 +111,38 @@ function getCategorySpecificPrompt(category: string, author: string, tweetCount:
 
   switch (category) {
     case 'Giełda':
-      return `🎯 CRITICAL INSTRUCTION: GENERATE A COMPREHENSIVE, DETAILED REPORT - NOT A SUMMARY!
-This must be an extensive, multi-section analysis (minimum 10,000+ characters). Every section should be thoroughly developed with specific examples, detailed explanations, and comprehensive insights.
+      return `🎯 CRITICAL INSTRUCTION: DEEP INDIVIDUAL TWEET ANALYSIS + COMPREHENSIVE SYNTHESIS!
 
-You are analyzing tweets from renowned stock market expert @${author}. Conduct an ULTRA-COMPREHENSIVE deep-dive analysis of their ${tweetCount} most recent tweets to extract maximum intelligence and insights.
+STEP 1: ANALYZE EACH TWEET INDIVIDUALLY
+- Go through each of the ${tweetCount} tweets one by one
+- Extract key insights, opinions, predictions, and reasoning from each individual tweet
+- Identify specific stocks, sectors, strategies, and market views mentioned
+- Note the author's conviction level and reasoning methodology for each point
+
+STEP 2: SYNTHESIZE INTO COMPREHENSIVE REPORT
+- Combine all individual insights into a detailed investment profile
+- Create extensive predictions and forecasts based on the accumulated analysis
+- Develop a complete picture of the author's investment philosophy and approach
+
+You are conducting an ULTRA-COMPREHENSIVE analysis of renowned stock market expert @${author}. This must be an extensive, detailed report (minimum 15,000+ characters) with deep individual tweet analysis followed by comprehensive synthesis.
 
 TWEETS TO ANALYZE:
 ${tweetTexts}
 
 🎯 ULTRA-COMPREHENSIVE ANALYSIS FRAMEWORK:
+
+📊 INDIVIDUAL TWEET ANALYSIS METHODOLOGY:
+For each tweet, extract and analyze:
+- Specific investment thesis and reasoning
+- Market predictions and timelines
+- Stock picks with price targets and rationale
+- Risk assessments and position sizing hints
+- Technical analysis insights (charts, patterns, levels)
+- Fundamental analysis reasoning (earnings, valuation, growth)
+- Sector rotation signals and macroeconomic views
+- Sentiment indicators and market timing clues
+- Author's confidence level (high/medium/low conviction)
+- Contrarian vs consensus positioning
 
 🔍 MARKET INTELLIGENCE & STOCK ANALYSIS:
 - Specific stock picks with detailed fundamental and technical reasoning
@@ -227,14 +250,41 @@ Additional fields for stock analysis:
   "pl": "Analiza ryzyka dla obecnych warunków rynkowych"
 }
 
+Additional comprehensive market-specific fields:
+"individual_tweet_insights": {
+  "en": ["Tweet 1: [specific analysis]", "Tweet 2: [specific analysis]", "Tweet 3: [specific analysis]"],
+  "pl": ["Tweet 1: [szczegółowa analiza]", "Tweet 2: [szczegółowa analiza]", "Tweet 3: [szczegółowa analiza]"]
+},
+"investment_forecast": {
+  "short_term": {"en": "1-3 month predictions", "pl": "Prognozy 1-3 miesiące"},
+  "medium_term": {"en": "3-12 month predictions", "pl": "Prognozy 3-12 miesięcy"},
+  "long_term": {"en": "1-3 year predictions", "pl": "Prognozy 1-3 lata"}
+},
+"market_timing_signals": {
+  "en": ["Signal 1 with reasoning", "Signal 2 with reasoning"],
+  "pl": ["Sygnał 1 z uzasadnieniem", "Sygnał 2 z uzasadnieniem"]
+}
+
 🎯 CRITICAL FINAL INSTRUCTION:
-ENSURE YOUR RESPONSE IS A COMPREHENSIVE, DETAILED REPORT WITH EXTENSIVE CONTENT IN EVERY SECTION. This should be a thorough professional analysis suitable for serious financial decision-making, not a brief summary. Each section should contain specific examples, detailed explanations, and comprehensive insights based on the tweet content.`
+FIRST: Analyze each individual tweet separately and extract specific insights, predictions, and reasoning.
+THEN: Synthesize everything into a comprehensive investment profile with detailed forecasts.
+This should be an extensive professional analysis (15,000+ characters) with deep individual tweet analysis followed by comprehensive synthesis suitable for serious investment decision-making.`
 
     case 'Kryptowaluty':
-      return `🎯 CRITICAL INSTRUCTION: GENERATE A COMPREHENSIVE, DETAILED REPORT - NOT A SUMMARY!
-This must be an extensive, multi-section analysis (minimum 10,000+ characters). Every section should be thoroughly developed with specific examples, detailed explanations, and comprehensive insights.
+      return `🎯 CRITICAL INSTRUCTION: DEEP INDIVIDUAL TWEET ANALYSIS + COMPREHENSIVE SYNTHESIS!
 
-You are conducting an ULTRA-COMPREHENSIVE cryptocurrency and blockchain intelligence analysis of tweets from renowned crypto expert @${author}. Analyze their ${tweetCount} most recent tweets to extract maximum market intelligence, predict crypto trends, and provide deep blockchain insights.
+STEP 1: ANALYZE EACH TWEET INDIVIDUALLY
+- Go through each of the ${tweetCount} tweets one by one
+- Extract specific crypto insights, predictions, and reasoning from each tweet
+- Identify mentioned cryptocurrencies, protocols, DeFi projects, and market views
+- Note the author's conviction level and technical/fundamental reasoning
+
+STEP 2: SYNTHESIZE INTO COMPREHENSIVE CRYPTO REPORT
+- Combine all insights into a detailed crypto investment and market profile
+- Create extensive predictions and forecasts based on accumulated analysis
+- Develop complete picture of author's crypto philosophy and market approach
+
+You are conducting an ULTRA-COMPREHENSIVE cryptocurrency analysis of renowned crypto expert @${author}. This must be an extensive, detailed report (minimum 15,000+ characters) with deep individual tweet analysis followed by comprehensive synthesis.
 
 TWEETS TO ANALYZE:
 ${tweetTexts}
@@ -367,10 +417,20 @@ Additional crypto fields:
 }`
 
     case 'Gospodarka':
-      return `🎯 CRITICAL INSTRUCTION: GENERATE A COMPREHENSIVE, DETAILED REPORT - NOT A SUMMARY!
-This must be an extensive, multi-section analysis (minimum 10,000+ characters). Every section should be thoroughly developed with specific examples, detailed explanations, and comprehensive insights.
+      return `🎯 CRITICAL INSTRUCTION: DEEP INDIVIDUAL TWEET ANALYSIS + COMPREHENSIVE SYNTHESIS!
 
-You are conducting an ULTRA-COMPREHENSIVE macroeconomic and policy analysis of tweets from renowned economic expert @${author}. Analyze their ${tweetCount} most recent tweets to extract maximum economic intelligence, predict policy outcomes, and provide deep market insights.
+STEP 1: ANALYZE EACH TWEET INDIVIDUALLY
+- Go through each of the ${tweetCount} tweets one by one
+- Extract specific economic insights, policy predictions, and reasoning from each tweet
+- Identify mentioned economic indicators, policy changes, and market implications
+- Note the author's conviction level and economic/policy reasoning methodology
+
+STEP 2: SYNTHESIZE INTO COMPREHENSIVE ECONOMIC REPORT
+- Combine all insights into a detailed macroeconomic and policy profile
+- Create extensive economic forecasts and policy predictions based on accumulated analysis
+- Develop complete picture of author's economic philosophy and analytical approach
+
+You are conducting an ULTRA-COMPREHENSIVE economic analysis of renowned economic expert @${author}. This must be an extensive, detailed report (minimum 15,000+ characters) with deep individual tweet analysis followed by comprehensive synthesis.
 
 TWEETS TO ANALYZE:
 ${tweetTexts}
@@ -506,10 +566,20 @@ Additional economic fields:
 }`
 
     case 'Nowinki AI':
-      return `🎯 CRITICAL INSTRUCTION: GENERATE A COMPREHENSIVE, DETAILED REPORT - NOT A SUMMARY!
-This must be an extensive, multi-section analysis (minimum 10,000+ characters). Every section should be thoroughly developed with specific examples, detailed explanations, and comprehensive insights.
+      return `🎯 CRITICAL INSTRUCTION: DEEP INDIVIDUAL TWEET ANALYSIS + COMPREHENSIVE SYNTHESIS!
 
-You are conducting an ULTRA-COMPREHENSIVE artificial intelligence and technology analysis of tweets from renowned AI expert @${author}. Analyze their ${tweetCount} most recent tweets to extract maximum technological intelligence, predict AI trends, and provide deep insights into the future of artificial intelligence.
+STEP 1: ANALYZE EACH TWEET INDIVIDUALLY
+- Go through each of the ${tweetCount} tweets one by one
+- Extract specific AI insights, technology predictions, and reasoning from each tweet
+- Identify mentioned AI models, companies, breakthroughs, and trend predictions
+- Note the author's conviction level and technical reasoning methodology
+
+STEP 2: SYNTHESIZE INTO COMPREHENSIVE AI REPORT
+- Combine all insights into a detailed AI and technology intelligence profile
+- Create extensive AI forecasts and technology predictions based on accumulated analysis
+- Develop complete picture of author's AI philosophy and technological vision
+
+You are conducting an ULTRA-COMPREHENSIVE AI analysis of renowned AI expert @${author}. This must be an extensive, detailed report (minimum 15,000+ characters) with deep individual tweet analysis followed by comprehensive synthesis.
 
 TWEETS TO ANALYZE:
 ${tweetTexts}
@@ -603,10 +673,20 @@ Additional comprehensive AI-specific fields:
 }`
 
     case 'Filozofia':
-      return `🎯 CRITICAL INSTRUCTION: GENERATE A COMPREHENSIVE, DETAILED REPORT - NOT A SUMMARY!
-This must be an extensive, multi-section analysis (minimum 10,000+ characters). Every section should be thoroughly developed with specific examples, detailed explanations, and comprehensive insights.
+      return `🎯 CRITICAL INSTRUCTION: DEEP INDIVIDUAL TWEET ANALYSIS + COMPREHENSIVE SYNTHESIS!
 
-You are conducting an ULTRA-DEEP philosophical and life mastery analysis of tweets from renowned thought leader @${author}. Analyze their ${tweetCount} most recent tweets to extract maximum wisdom, predict life patterns, and provide transformational insights.
+STEP 1: ANALYZE EACH TWEET INDIVIDUALLY
+- Go through each of the ${tweetCount} tweets one by one
+- Extract specific philosophical insights, life principles, and wisdom from each tweet
+- Identify mentioned concepts, frameworks, mental models, and life approaches
+- Note the author's conviction level and philosophical reasoning methodology
+
+STEP 2: SYNTHESIZE INTO COMPREHENSIVE PHILOSOPHICAL PROFILE
+- Combine all insights into a detailed philosophical and life mastery profile
+- Create extensive predictions about life patterns and philosophical evolution
+- Develop complete picture of author's philosophical framework and worldview
+
+You are conducting an ULTRA-COMPREHENSIVE philosophical analysis of renowned thought leader @${author}. This must be an extensive, detailed report (minimum 15,000+ characters) with deep individual tweet analysis followed by comprehensive synthesis.
 
 TWEETS TO ANALYZE:
 ${tweetTexts}
@@ -746,10 +826,20 @@ Additional philosophical fields:
 }`
 
     case 'Polityka':
-      return `🎯 CRITICAL INSTRUCTION: GENERATE A COMPREHENSIVE, DETAILED REPORT - NOT A SUMMARY!
-This must be an extensive, multi-section analysis (minimum 10,000+ characters). Every section should be thoroughly developed with specific examples, detailed explanations, and comprehensive insights.
+      return `🎯 CRITICAL INSTRUCTION: DEEP INDIVIDUAL TWEET ANALYSIS + COMPREHENSIVE SYNTHESIS!
 
-You are conducting an ULTRA-COMPREHENSIVE political intelligence and policy analysis of tweets from renowned political figure @${author}. Analyze their ${tweetCount} most recent tweets to extract maximum political intelligence, predict policy directions, and provide deep insights into political strategy and governance.
+STEP 1: ANALYZE EACH TWEET INDIVIDUALLY
+- Go through each of the ${tweetCount} tweets one by one
+- Extract specific political insights, policy positions, and strategic reasoning from each tweet
+- Identify mentioned policies, political moves, electoral strategies, and governance approaches
+- Note the author's conviction level and political reasoning methodology
+
+STEP 2: SYNTHESIZE INTO COMPREHENSIVE POLITICAL PROFILE
+- Combine all insights into a detailed political strategy and policy profile
+- Create extensive predictions about policy directions and political outcomes
+- Develop complete picture of author's political philosophy and strategic approach
+
+You are conducting an ULTRA-COMPREHENSIVE political analysis of renowned political figure @${author}. This must be an extensive, detailed report (minimum 15,000+ characters) with deep individual tweet analysis followed by comprehensive synthesis.
 
 TWEETS TO ANALYZE:
 ${tweetTexts}
